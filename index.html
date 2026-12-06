@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="purple">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#582C9E" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="مصروفاتي - تطبيق إدارة المصروفات والمقبوضات والديون الشخصية" />
+  <title>مصروفاتي | Masrufati</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ==================== HOME SCREEN ==================== -->
+    <main id="screen-home" class="screen screen--active" aria-label="الرئيسية">
+      <header class="home-topbar">
+        <!-- أعلى اليمين (Start): بطاقة مدخراتي -->
+        <button type="button" id="savingsCardBtn" class="savings-pill" aria-pressed="false" aria-label="مدخراتي">
+          <div class="savings-pill__info">
+            <span class="savings-pill__label" data-i18n="mySavings">مدخراتي</span>
+            <span id="savingsAmountDisplay" class="savings-pill__value" dir="ltr">•••• د.ل</span>
+          </div>
+          <span class="savings-pill__eye" id="savingsEyeIcon" aria-hidden="true">
+            <!-- Closed Eye SVG (default) -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+              <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+              <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+              <line x1="2" y1="2" x2="22" y2="22"/>
+            </svg>
+          </span>
+        </button>
+
+        <!-- أعلى اليسار (End): زر الإعدادات -->
+        <button type="button" id="openSettingsBtn" class="icon-circle-btn" aria-label="الإعدادات" data-i18n-aria="settings">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </header>
+
+      <section class="home-hero">
+        <div class="home-hero__badge">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+          </svg>
+        </div>
+        <h1 class="home-hero__title" data-i18n="appName">مصروفاتي</h1>
+        <p class="home-hero__subtitle" data-i18n="homeSubtitle">اختر العملية التي تريدها</p>
+      </section>
+
+      <!-- شبكة الأزرار الرئيسية 2×2 -->
+      <section class="home-grid" aria-label="العمليات الرئيسية">
+        <!-- 1. صرف -->
+        <button type="button" id="btnExpense" class="action-card action-card--primary">
+          <span class="action-card__icon-wrap">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"/>
+              <polyline points="7 7 17 7 17 17"/>
+            </svg>
+          </span>
+          <span class="action-card__title" data-i18n="expense">صرف</span>
+        </button>
+
+        <!-- 2. قبض -->
+        <button type="button" id="btnIncome" class="action-card action-card--pastel">
+          <span class="action-card__icon-wrap">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="17" y1="7" x2="7" y2="17"/>
+              <polyline points="17 17 7 17 7 7"/>
+            </svg>
+          </span>
+          <span class="action-card__title" data-i18n="income">قبض</span>
+        </button>
+
+        <!-- 3. السجل -->
+        <button type="button" id="btnHistory" class="action-card action-card--surface">
+          <span class="action-card__icon-wrap">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="8" y1="6" x2="21" y2="6"/>
+              <line x1="8" y1="12" x2="21" y2="12"/>
+              <line x1="8" y1="18" x2="21" y2="18"/>
+              <circle cx="4" cy="6" r="1"/>
+              <circle cx="4" cy="12" r="1"/>
+              <circle cx="4" cy="18" r="1"/>
+            </svg>
+          </span>
+          <span class="action-card__title" data-i18n="history">السجل</span>
+        </button>
+
+        <!-- 4. تقرير -->
+        <button type="button" id="btnReports" class="action-card action-card--surface">
+          <span class="action-card__icon-wrap">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"/>
+              <line x1="12" y1="20" x2="12" y2="4"/>
+              <line x1="6" y1="20" x2="6" y2="14"/>
+            </svg>
+          </span>
+          <span class="action-card__title" data-i18n="reports">تقرير</span>
+        </button>
+      </section>
+
+      <footer class="home-footer">
+        <span id="homeSyncBadge" class="sync-badge">
+          <span class="sync-badge__dot"></span>
+          <span class="sync-badge__text" data-i18n="localMode">وضع التخزين المحلي</span>
+        </span>
+      </footer>
+    </main>
+
+    <!-- ==================== HISTORY SCREEN ==================== -->
+    <section id="screen-history" class="screen" aria-label="السجل" hidden>
+      <header class="subpage-header">
+        <button type="button" class="icon-circle-btn back-btn" data-back="home" aria-label="رجوع">
+          <svg class="dir-flip" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+        <h2 class="subpage-header__title" data-i18n="historyTitle">سجل المعاملات</h2>
+        <button type="button" id="resetFiltersBtn" class="text-pill-btn" data-i18n="clearFilters" hidden>مسح التصفية</button>
+      </header>
+
+      <div class="subpage-body">
+        <!-- Multi-filter Search Card -->
+        <div class="card filter-card">
+          <div class="filter-row filter-row--two">
+            <div class="input-with-icon">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="search" id="filterText" class="form-input form-input--with-icon" data-i18n-placeholder="searchNamePlaceholder" placeholder="بحث بالبند، المصدر أو الشخص..." />
+            </div>
+            <div class="input-with-icon">
+              <span class="input-icon input-icon--text" data-i18n="currencyShort">د.ل</span>
+              <input type="text" inputmode="decimal" id="filterAmount" class="form-input form-input--with-icon" dir="ltr" data-i18n-placeholder="searchAmountPlaceholder" placeholder="المبلغ..." />
+            </div>
+          </div>
+
+          <div class="filter-row filter-row--two">
+            <select id="filterType" class="form-select" aria-label="نوع العملية">
+              <option value="all" data-i18n="allTypes">الكل (صرف وقبض)</option>
+              <option value="expense" data-i18n="expense">صرف</option>
+              <option value="income" data-i18n="income">قبض</option>
+            </select>
+            <select id="filterMethod" class="form-select" aria-label="طريقة الدفع">
+              <option value="all" data-i18n="allMethods">كل الطرق</option>
+              <option value="cash" data-i18n="cash">كاش</option>
+              <option value="card" data-i18n="card">بطاقة</option>
+              <option value="transfer" data-i18n="transfer">تحويل مصرفي</option>
+            </select>
+          </div>
+
+          <div class="filter-row filter-row--two">
+            <label class="date-field">
+              <span class="date-field__label" data-i18n="fromDate">من تاريخ</span>
+              <input type="date" id="filterDateFrom" class="form-input" dir="ltr" />
+            </label>
+            <label class="date-field">
+              <span class="date-field__label" data-i18n="toDate">إلى تاريخ</span>
+              <input type="date" id="filterDateTo" class="form-input" dir="ltr" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Results Summary -->
+        <div id="historySummaryBar" class="history-summary"></div>
+
+        <!-- Transactions List -->
+        <div id="historyList" class="tx-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== REPORTS SCREEN ==================== -->
+    <section id="screen-reports" class="screen" aria-label="التقارير" hidden>
+      <header class="subpage-header">
+        <button type="button" class="icon-circle-btn back-btn" data-back="home" aria-label="رجوع">
+          <svg class="dir-flip" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+        <h2 class="subpage-header__title" data-i18n="reportsTitle">التقارير والتحليلات</h2>
+        <span class="header-spacer"></span>
+      </header>
+
+      <div class="subpage-body">
+        <!-- Period Selector -->
+        <div class="card">
+          <div class="preset-pills" role="group" aria-label="اختصار الفترة">
+            <button type="button" class="preset-pill preset-pill--active" data-preset="this_month" data-i18n="thisMonth">هذا الشهر</button>
+            <button type="button" class="preset-pill" data-preset="last_month" data-i18n="lastMonth">الشهر السابق</button>
+            <button type="button" class="preset-pill" data-preset="all" data-i18n="allTime">الكل</button>
+          </div>
+          <div class="filter-row filter-row--two mt-sm">
+            <label class="date-field">
+              <span class="date-field__label" data-i18n="fromDate">من تاريخ</span>
+              <input type="date" id="reportDateFrom" class="form-input" dir="ltr" />
+            </label>
+            <label class="date-field">
+              <span class="date-field__label" data-i18n="toDate">إلى تاريخ</span>
+              <input type="date" id="reportDateTo" class="form-input" dir="ltr" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Current Savings Summary -->
+        <div class="card card--accent">
+          <div class="card-header-row">
+            <h3 class="card-title" data-i18n="currentSavingsSummary">ملخص المدخرات الحالية</h3>
+            <span id="reportTotalSavings" class="big-stat" dir="ltr">0 د.ل</span>
+          </div>
+          <div class="split-stats">
+            <div class="split-stat-box">
+              <span class="split-stat-box__label" data-i18n="cashBalance">رصيد الكاش</span>
+              <strong id="reportCashBalance" class="split-stat-box__value" dir="ltr">0 د.ل</strong>
+            </div>
+            <div class="split-stat-box">
+              <span class="split-stat-box__label" data-i18n="bankBalance">رصيد المصرف</span>
+              <strong id="reportBankBalance" class="split-stat-box__value" dir="ltr">0 د.ل</strong>
+            </div>
+          </div>
+          <p class="helper-hint" data-i18n="bankIncludesHint">يشمل رصيد المصرف التحويلات المصرفية والبطاقة معاً</p>
+        </div>
+
+        <!-- Expense Analysis -->
+        <div class="card">
+          <div class="card-header-row">
+            <h3 class="card-title" data-i18n="expenseAnalysis">تحليل المصروفات</h3>
+            <span id="reportExpenseTotal" class="stat-badge stat-badge--expense" dir="ltr">0 د.ل</span>
+          </div>
+          <div class="method-breakdown-grid method-breakdown-grid--three">
+            <div class="mini-stat">
+              <span class="mini-stat__label" data-i18n="cash">كاش</span>
+              <strong id="reportExpCash" class="mini-stat__value" dir="ltr">0 د.ل</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat__label" data-i18n="transfer">تحويل مصرفي</span>
+              <strong id="reportExpTransfer" class="mini-stat__value" dir="ltr">0 د.ل</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat__label" data-i18n="card">بطاقة</span>
+              <strong id="reportExpCard" class="mini-stat__value" dir="ltr">0 د.ل</strong>
+            </div>
+          </div>
+          <h4 class="subsection-title" data-i18n="topExpenseCategories">أكثر ما تم الصرف عليه</h4>
+          <div id="reportExpenseCategories" class="breakdown-list"></div>
+        </div>
+
+        <!-- Income Analysis -->
+        <div class="card">
+          <div class="card-header-row">
+            <h3 class="card-title" data-i18n="incomeAnalysis">تحليل المقبوضات</h3>
+            <span id="reportIncomeTotal" class="stat-badge stat-badge--income" dir="ltr">0 د.ل</span>
+          </div>
+          <div class="method-breakdown-grid method-breakdown-grid--two">
+            <div class="mini-stat">
+              <span class="mini-stat__label" data-i18n="cash">كاش</span>
+              <strong id="reportIncCash" class="mini-stat__value" dir="ltr">0 د.ل</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat__label" data-i18n="transfer">تحويل مصرفي</span>
+              <strong id="reportIncTransfer" class="mini-stat__value" dir="ltr">0 د.ل</strong>
+            </div>
+          </div>
+          <h4 class="subsection-title" data-i18n="topIncomeSources">أكثر مصادر القبض</h4>
+          <div id="reportIncomeSources" class="breakdown-list"></div>
+        </div>
+
+        <!-- Debts Section -->
+        <div class="card">
+          <h3 class="card-title mb-sm" data-i18n="debtsSectionTitle">ملخص الديون (الدائن والمدين)</h3>
+
+          <div class="debt-group">
+            <div class="debt-group__header">
+              <span class="debt-group__title debt-group__title--owed-to-me" data-i18n="peopleWhoOweMe">أشخاص لي عندهم مال (مدينون لي)</span>
+              <strong id="reportOwedToMeTotal" class="debt-group__total debt-group__title--owed-to-me" dir="ltr">0 د.ل</strong>
+            </div>
+            <div id="reportOwedToMeList" class="debt-list"></div>
+          </div>
+
+          <div class="debt-divider"></div>
+
+          <div class="debt-group">
+            <div class="debt-group__header">
+              <span class="debt-group__title debt-group__title--i-owe" data-i18n="peopleIOwe">أشخاص لهم عندي مال (دائنون لي)</span>
+              <strong id="reportIOweTotal" class="debt-group__total debt-group__title--i-owe" dir="ltr">0 د.ل</strong>
+            </div>
+            <div id="reportIOweList" class="debt-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SETTINGS SCREEN ==================== -->
+    <section id="screen-settings" class="screen" aria-label="الإعدادات" hidden>
+      <header class="subpage-header">
+        <button type="button" class="icon-circle-btn back-btn" data-back="home" aria-label="رجوع">
+          <svg class="dir-flip" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+        <h2 class="subpage-header__title" data-i18n="settingsTitle">الإعدادات</h2>
+        <span class="header-spacer"></span>
+      </header>
+
+      <div class="subpage-body">
+        <!-- Firebase Connection Status -->
+        <div class="card">
+          <h3 class="card-title mb-xs" data-i18n="dbConnectionTitle">حالة الاتصال بقاعدة البيانات</h3>
+          <div id="settingsConnectionCard" class="connection-status-box">
+            <span class="connection-dot" id="settingsConnDot"></span>
+            <div>
+              <strong id="settingsConnLabel">...</strong>
+              <p id="settingsConnHint" class="helper-hint mt-0"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Initial Balances -->
+        <div class="card">
+          <h3 class="card-title mb-xs" data-i18n="initialBalancesTitle">المدخرات الابتدائية</h3>
+          <p class="helper-hint mb-sm" data-i18n="initialBalancesHint">الرصيد الحالي = الرصيد الابتدائي + المقبوضات - المصروفات</p>
+          <form id="initialBalancesForm" class="stack-form">
+            <div class="filter-row filter-row--two">
+              <label class="field-group">
+                <span class="field-label" data-i18n="initialCashLabel">الرصيد الابتدائي للكاش (د.ل)</span>
+                <input type="number" step="any" id="initialCashInput" class="form-input" dir="ltr" placeholder="0" required />
+              </label>
+              <label class="field-group">
+                <span class="field-label" data-i18n="initialBankLabel">الرصيد الابتدائي للمصرف (د.ل)</span>
+                <input type="number" step="any" id="initialBankInput" class="form-input" dir="ltr" placeholder="0" required />
+              </label>
+            </div>
+            <button type="submit" class="btn btn--primary btn--full" data-i18n="saveInitialBalances">حفظ المدخرات الابتدائية</button>
+          </form>
+        </div>
+
+        <!-- Theme Customization -->
+        <div class="card">
+          <h3 class="card-title mb-sm" data-i18n="themeTitle">مظهر وألوان التطبيق</h3>
+          <div class="theme-grid" id="themeSelector">
+            <button type="button" class="theme-swatch" data-theme-choice="purple">
+              <span class="theme-swatch__colors" style="--sw-p:#582C9E;--sw-s:#F2ECFA;--sw-b:#FAF6F2"></span>
+              <span class="theme-swatch__name" data-i18n="themePurple">بنفسجي</span>
+            </button>
+            <button type="button" class="theme-swatch" data-theme-choice="blue">
+              <span class="theme-swatch__colors" style="--sw-p:#1E56A0;--sw-s:#E6EFFA;--sw-b:#F4F7FB"></span>
+              <span class="theme-swatch__name" data-i18n="themeBlue">أزرق</span>
+            </button>
+            <button type="button" class="theme-swatch" data-theme-choice="emerald">
+              <span class="theme-swatch__colors" style="--sw-p:#0F766E;--sw-s:#E2F4F0;--sw-b:#F3FAF8"></span>
+              <span class="theme-swatch__name" data-i18n="themeEmerald">زمردي</span>
+            </button>
+            <button type="button" class="theme-swatch" data-theme-choice="rose">
+              <span class="theme-swatch__colors" style="--sw-p:#9D174D;--sw-s:#FCE7F0;--sw-b:#FDF6F8"></span>
+              <span class="theme-swatch__name" data-i18n="themeRose">عنابي</span>
+            </button>
+            <button type="button" class="theme-swatch" data-theme-choice="dark">
+              <span class="theme-swatch__colors" style="--sw-p:#8B5CF6;--sw-s:#27223B;--sw-b:#13111C"></span>
+              <span class="theme-swatch__name" data-i18n="themeDark">داكن</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Language Switch -->
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h3 class="card-title" data-i18n="languageTitle">لغة التطبيق</h3>
+              <p class="helper-hint mb-0" data-i18n="languageHint">تبديل فوري مع الحفاظ على الأرقام الإنجليزية</p>
+            </div>
+            <div class="lang-toggle" role="group" aria-label="Language">
+              <button type="button" class="lang-btn" data-lang-choice="ar">العربية</button>
+              <button type="button" class="lang-btn" data-lang-choice="en">English</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backup & Restore -->
+        <div class="card">
+          <h3 class="card-title mb-xs" data-i18n="backupTitle">النسخ الاحتياطي واستعادة البيانات</h3>
+          <p class="helper-hint mb-sm" data-i18n="backupHint">تصدير أو استعادة نسخة كاملة بصيغة JSON تشمل كافة المعاملات والأصناف والأشخاص والإعدادات.</p>
+          <div class="filter-row filter-row--two">
+            <button type="button" id="exportBackupBtn" class="btn btn--soft">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span data-i18n="exportBackup">تصدير نسخة (JSON)</span>
+            </button>
+            <button type="button" id="importBackupTriggerBtn" class="btn btn--outline">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span data-i18n="importBackup">استعادة نسخة (JSON)</span>
+            </button>
+            <input type="file" id="importBackupInput" accept="application/json,.json" hidden />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TRANSACTION MODAL (EXPENSE / INCOME / EDIT) ==================== -->
+    <div id="txModalOverlay" class="modal-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="txModalTitle">
+      <div class="modal-sheet">
+        <div class="modal-sheet__handle"></div>
+        <div class="modal-sheet__header">
+          <h2 id="txModalTitle" class="modal-sheet__title">صرف</h2>
+          <button type="button" id="txModalCloseX" class="icon-circle-btn icon-circle-btn--sm" aria-label="إغلاق">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <form id="txForm" class="modal-form" novalidate>
+          <!-- Edit Mode: optional Type switcher so user can change type if editing -->
+          <div id="editTypeSwitchWrap" class="edit-type-switch" hidden>
+            <span class="field-label" data-i18n="transactionType">نوع العملية</span>
+            <div class="radio-pills radio-pills--two">
+              <label class="radio-pill">
+                <input type="radio" name="txTypeEdit" value="expense" />
+                <span data-i18n="expense">صرف</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="txTypeEdit" value="income" />
+                <span data-i18n="income">قبض</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 1. Payment / Receipt Method (above amount) -->
+          <div class="field-group">
+            <span id="txMethodLabel" class="field-label" data-i18n="paymentMethod">طريقة الدفع</span>
+            <div id="txMethodPills" class="radio-pills"></div>
+          </div>
+
+          <!-- 2. Large Amount Box -->
+          <div class="field-group">
+            <label for="txAmountInput" class="field-label" data-i18n="amountLabel">المبلغ</label>
+            <div class="amount-box">
+              <input type="number" step="any" min="0.001" inputmode="decimal" id="txAmountInput" class="amount-box__input" dir="ltr" placeholder="0.00" required />
+              <span class="amount-box__currency" data-i18n="currencyShort">د.ل</span>
+            </div>
+          </div>
+
+          <!-- 3. Category / Source Dropdown + Add Button -->
+          <div class="field-group">
+            <label for="txCategorySelect" id="txCategoryLabel" class="field-label" data-i18n="expenseCategory">بند الصرف</label>
+            <div class="select-plus-row">
+              <select id="txCategorySelect" class="form-select" required></select>
+              <button type="button" id="toggleAddCategoryBtn" class="square-plus-btn" title="إضافة جديدة">+</button>
+            </div>
+            <!-- Inline Add Category/Source -->
+            <div id="addCategoryRow" class="inline-add-row" hidden>
+              <input type="text" id="newCategoryInput" class="form-input" data-i18n-placeholder="newItemNamePlaceholder" placeholder="أدخل الاسم الجديد..." />
+              <button type="button" id="confirmAddCategoryBtn" class="confirm-check-btn" aria-label="تأكيد الإضافة">✅</button>
+            </div>
+          </div>
+
+          <!-- 4. Debt Person Section (visible only when "دين" is selected) -->
+          <div id="debtPersonSection" class="debt-person-box" hidden>
+            <div class="field-group">
+              <label for="txPersonSelect" class="field-label" data-i18n="selectPersonLabel">الشخص</label>
+              <div class="select-plus-row">
+                <select id="txPersonSelect" class="form-select"></select>
+                <button type="button" id="toggleAddPersonBtn" class="square-plus-btn" title="إضافة شخص جديد">+</button>
+              </div>
+              <div id="addPersonRow" class="inline-add-row" hidden>
+                <input type="text" id="newPersonInput" class="form-input" data-i18n-placeholder="newPersonPlaceholder" placeholder="اسم الشخص..." />
+                <button type="button" id="confirmAddPersonBtn" class="confirm-check-btn" aria-label="تأكيد إضافة الشخص">✅</button>
+              </div>
+            </div>
+            <div id="debtPreviewBanner" class="debt-preview-banner" hidden></div>
+          </div>
+
+          <!-- 5. Date Input -->
+          <div class="field-group">
+            <label for="txDateInput" class="field-label" data-i18n="dateLabel">التاريخ</label>
+            <input type="date" id="txDateInput" class="form-input" dir="ltr" required />
+          </div>
+
+          <!-- 6. Action Buttons -->
+          <div class="modal-actions">
+            <button type="submit" id="txSaveBtn" class="btn btn--primary btn--flex" data-i18n="save">حفظ</button>
+            <button type="button" id="txCancelBtn" class="btn btn--ghost btn--flex" data-i18n="cancel">إلغاء</button>
+          </div>
+
+          <!-- Delete button (Edit mode only) -->
+          <button type="button" id="txDeleteBtn" class="btn btn--danger-outline btn--full" hidden>
+            <span>🗑️</span>
+            <span data-i18n="deleteTransaction">حذف العملية</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== CONFIRMATION DIALOG ==================== -->
+    <div id="confirmOverlay" class="modal-overlay modal-overlay--center" hidden aria-modal="true" role="alertdialog" aria-labelledby="confirmTitle">
+      <div class="confirm-dialog">
+        <h3 id="confirmTitle" class="confirm-dialog__title">تأكيد</h3>
+        <p id="confirmMessage" class="confirm-dialog__message"></p>
+        <div class="confirm-dialog__actions">
+          <button type="button" id="confirmYesBtn" class="btn btn--danger btn--flex" data-i18n="confirm">تأكيد</button>
+          <button type="button" id="confirmNoBtn" class="btn btn--ghost btn--flex" data-i18n="cancel">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
