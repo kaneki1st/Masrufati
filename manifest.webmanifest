@@ -1,0 +1,12 @@
+{
+  "name": "مصروفاتي | Masrufati",
+  "short_name": "مصروفاتي",
+  "description": "تطبيق إدارة المصروفات والمقبوضات والديون الشخصية",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF6F2",
+  "theme_color": "#582C9E",
+  "lang": "ar",
+  "dir": "rtl"
+}
